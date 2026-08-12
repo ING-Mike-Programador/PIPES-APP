@@ -1,0 +1,32 @@
+
+<section class="mx-5">
+  <h1 class="text-3xl font-bold">Pipes numericos</h1>
+  <h3 class="text-xl font-thin">Pipes incluidos en angular</h3>
+</section>
+
+
+<div class="stats stats-vertical lg:stats-horizontal shadow">
+  <div class="stat">
+    <div class="stat-title">Numero number</div>
+    <div class="stat-value">{{ totalSells() | number}}</div>
+    <div class="stat-desc">{{totalSells()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Numero decimal number:'1.2-2'</div>
+    <div class="stat-value">{{ totalSells() | number:'1.2-2' }}</div>
+    <div class="stat-desc">{{totalSells()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Porcentaje percentPipe</div>
+    <div class="stat-value">{{ percent() | percent:'1.2-2' }}</div>
+    <div class="stat-desc">{{percent()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Moneda currencyPipe</div>
+    <div class="stat-value">{{ totalSells() | currency:'MXN':'symbol-narrow':'1.2-2' }}</div>
+    <div class="stat-desc">{{totalSells()}}</div>
+  </div>
+</div>

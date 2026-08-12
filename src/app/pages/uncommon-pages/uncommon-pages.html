@@ -1,0 +1,117 @@
+<section class="mx-5 mb-5">
+  <h1 class="text-3xl font-bold">Pipes no tan comunes</h1>
+  <h3 class="text-xl font-thin">Pipes incluidos en angular</h3>
+</section>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mx-5">
+  <app-card [title]="'i18nselectPipe'">
+    <p>
+      Saludos a: {{client().name}}, quisieramos {{client().gender | i18nSelect:
+      invitationMap}} a nuestro evento
+    </p>
+    <button class="btn btn-primary mt-2" (click)="changeClient()">
+      Cambiar cliente
+    </button>
+  </app-card>
+
+  <app-card [title]="'i18nPluralPipe'">
+    <p>
+      Actualmente {{clients().length | i18nPlural: clientMap()}}
+    </p>
+    <button
+     [disabled]="clients().length == 0"
+     class="btn btn-primary mt-2" (click)="deleteClient()">
+      Eliminar cliente
+    </button>
+  </app-card>
+
+  <app-card [title]="'SlicePipe'">
+   <b>
+    Original
+   </b>
+   <p class="text-primary">
+    {{clients().join(', ')}}
+   </p>
+
+   <b>
+    Slice:0:2
+   </b>
+   <p class="text-primary">
+    {{clients() | slice:0:2}}
+   </p>
+  </app-card>
+
+  <app-card [title]="'JsonPipe'">
+    <pre class="text-primary">
+      {{clients() | json}}
+    </pre>
+    <pre class="text-primary">
+      {{client() | json}}
+    </pre>
+    <p class="text-primary">
+      {{clients().join(', ') | json}}
+    </p>
+  </app-card>
+
+   <app-card [title]="'KeyValuePipe'">
+    <h3 class="text-xl font-thin">Json</h3>
+    <pre class="text-primary">
+      {{profile | json}}
+    </pre>
+    <h3 class="text-xl font-thin">KeyValue</h3>
+    <pre class="text-primary">
+      {{profile | keyvalue}}
+    </pre>
+    <h3 class="text-xl font-thin">KeyValue + Json</h3>
+    <pre class="text-primary">
+      {{profile | keyvalue | json}}
+    </pre>
+
+  </app-card>
+  <app-card [title]="'KeyValuePipe + TitlePipe'">
+    <h3 class="text-xl font-thin">Json</h3>
+    <ul>
+      @for(item of profile | keyvalue; track $index) {
+        <li>
+          <strong class="text-primary">{{item.key | titlecase}}:</strong>
+          <span class="text-secondary">{{item.value}}</span>
+        </li>
+
+      }
+    </ul>
+
+  </app-card>
+  <app-card title="AsyncPipe">
+    <h3 class="text-xl font-thin">Promesa</h3>
+    <p class="text-primary">
+      {{promiseValue | async}}
+    </p>
+    @if (promiseValue | async; as value) {
+      <p class="text-primary">
+        {{value}}
+      </p>
+    }
+    @else {
+      <p class="text-accent">
+        Cargando.....
+      </p>
+    }
+
+    <!-- Observable -->
+    <h3 class="text-xl font-thin">Observable</h3>
+    <p class="text-primary">
+      {{myObservableTimer | async}}
+    </p>
+  @if (myObservableTimer | async; as value) {
+      <p class="text-primary">
+        {{value}}
+      </p>
+    }
+    @else {
+      <p class="text-accent">
+        Cargando.....
+      </p>
+    }
+
+  </app-card>
+</div>

@@ -1,0 +1,92 @@
+<section class="mx-5">
+  <h1 class="text-3xl font-bold">Pipes Personalizados</h1>
+  <h3 class="text-xl font-thin">Pipes creados por el usuario</h3>
+</section>
+
+<div class="stats shadow">
+  <div class="stat">
+    <div class="stat-title">ToggleCasePipe</div>
+    <div class="stat-value">{{ name() | toggleCase: upper() }}</div>
+    <div class="stat-desc">{{name()}}</div>
+
+    <button class="btn btn-primary mt-2" (click)="upper.set(!upper())">
+      Toggle Case
+    </button>
+  </div>
+</div>
+
+<div class="divider mt-5"></div>
+
+<section>
+  <h1>Filtrando por: {{searchHeroes()}} - Ordenado por: {{ sortBy() }}</h1>
+  <div class="flex gap-2 justify-end w-full">
+    <input
+    class="input input-bordered w-full max-w-xs"
+      type="text"
+      placeholder="Buscar heroe..."
+      (input)="searchHeroes.set(txtSearchHero.value)"
+      #txtSearchHero
+    />
+    <div class="flex flex-1"></div>
+
+    <button (click)="sortBy.set('name')" class="btn btn-primary">
+      Por Nombre
+    </button>
+    <button (click)="sortBy.set('color')" class="btn btn-secondary">
+      Por Color
+    </button>
+    <button (click)="sortBy.set('creator')" class="btn btn-accent">
+      Por Creador
+    </button>
+    <button (click)="sortBy.set('canFly')" class="btn btn-info">
+      Por Puede Volar
+    </button>
+  </div>
+</section>
+
+<div class="overflow-x-auto w-full">
+  <table class="table table-xs w-full">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Puede volar</th>
+        <th>Color</th>
+        <th>Creador</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- row -->
+      @for (hero of heroes() | HeroFilter: searchHeroes()| HeroSortBy: sortBy() ; track hero.id; let i =
+      $index) {
+      <tr>
+        <th>{{i + 1}}</th>
+        <td>{{hero.name}}</td>
+        <td>
+          <span
+            class="text-xs w-44"
+            [class.text-success]="hero.canFly"
+            [class.text-error]="!hero.canFly"
+          >
+            {{hero.canFly | CanFly}}
+          </span>
+        </td>
+        <td>
+          <span class="text-xs w-44" [style.color]="hero.color| HeroTextColor ">
+            {{hero.color | heroColor | titlecase}}
+          </span>
+        </td>
+        <td>
+          <span
+            [class.text-info]="hero.creator == 0"
+            [class.text-accent]="hero.creator == 1"
+          >
+            {{hero.creator | heroCreator}}
+          </span>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,110 @@
+<section class="mx-5">
+  <h1 class="text-3xl font-bold">Pipes basicos Letras</h1>
+  <h3 class="text-xl font-thin">Pipes incluidos en angular</h3>
+</section>
+
+<div class="stats stats-vertical lg:stats-horizontal shadow w-full">
+  <div class="stat">
+    <div class="stat-title">Lowercase Pipe</div>
+    <div class="stat-value">{{ nameUpper() | lowercase}}</div>
+    <div class="stat-desc">{{nameUpper()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Uppercase Pipe</div>
+    <div class="stat-value">{{ nameLower() | uppercase}}</div>
+    <div class="stat-desc">{{nameLower()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Title Case Pipe</div>
+    <div class="stat-value">{{ nameTitle() | titlecase}}</div>
+    <div class="stat-desc">{{nameTitle()}}</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<section class="mx-5">
+  <h1 class="text-3xl font-bold">Pipes basicos Date</h1>
+</section>
+
+<div class="stats stats-vertical lg:stats-horizontal shadow w-full">
+  <div class="stat">
+    <div class="stat-title">Date Pipe</div>
+    <div class="stat-value">{{ customDate() | date }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat-title">Date|long|GMT-6</div>
+    <div class="stat-value">{{ customDate() | date:'long':'GMT-6' }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+</div>
+
+<div class="stats stats-vertical lg:stats-horizontal shadow w-full">
+  <div class="stat">
+    <div class="stat-title">Date|medium|GMT-6</div>
+    <div class="stat-value">{{ customDate() | date:'medium' }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Date|'dd/MM/yyyy'</div>
+    <div class="stat-value">{{ customDate() | date:'dd/MM/yyyy' }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+</div>
+
+<div class="stats stats-vertical lg:stats-horizontal shadow w-full">
+  <div class="stat">
+    <div class="stat-title">Date|Zona Horaria 'Z'</div>
+    <div class="stat-value">{{ customDate() | date:'z' }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Date|full</div>
+    <div class="stat-value">{{ customDate() | date:'full' }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+</div>
+
+<div class="stats stats-vertical lg:stats-horizontal shadow w-full">
+  <div class="stat">
+    <div class="stat-title">Date|Dia de la Semana|E, EE & EEE</div>
+    <div class="stat-value">{{ customDate() | date:'E, EE & EEE' }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Date|dia de la semana|EEEE</div>
+    <div class="stat-value">{{ customDate() | date:'EEEE' }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Date|dia de la semana|EEEEE</div>
+    <div class="stat-value">{{ customDate() | date:'EEEEE' }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Date|dia de la semana|EEEEEE</div>
+    <div class="stat-value">{{ customDate() | date:'EEEEEE' }}</div>
+    <div class="stat-desc">{{customDate()}}</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="flex flex-row gap-2">
+  <h1 class="text-2xl font-bold">Locale Actual:
+    <span class="badge badge-secondary">{{currentLocale()}}</span>
+  </h1>
+  <button (click)="changeLocale('fr')" class="btn btn-primary mt-2">
+    Changer to Français
+  </button>
+  <button (click)="changeLocale('en')" class="btn btn-primary mt-2">
+    Changer to English
+  </button>
+  <button (click)="changeLocale('es')" class="btn btn-primary mt-2">
+    Changer to Español
+  </button>
+</div>
