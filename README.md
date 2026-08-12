@@ -1,59 +1,32 @@
-# 5PipesApp
+# PIPES-APP 🔧
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.1.
+Proyecto desarrollado con **Angular** para aprender y practicar el uso de **pipes**:  
+- Pipes comunes (date, uppercase, lowercase, currency, etc.)  
+- Pipes no comunes (slice, json, async, etc.)  
+- Pipes numéricos (decimal, percent, currency)  
+- Pipes personalizados creados para transformar datos según necesidades específicas.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🚀 Tecnologías utilizadas
+- **Angular** (Framework frontend)
+- **TypeScript** (Lenguaje principal)
+- **HTML / CSS** (Estructura y estilos)
+- **TailwindCSS + DaisyUI** (Estilos modernos y componentes)
 
-```bash
-ng serve
-```
+---
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## ⚙️ Funcionalidades principales
+- [Demostración de pipes comunes](ca://s?q=Pipes_comunes_en_Angular) aplicados a cadenas y fechas.  
+- [Uso de pipes numéricos](ca://s?q=Pipes_numericos_en_Angular) para formatos de moneda y porcentajes.  
+- [Implementación de pipes no comunes](ca://s?q=Pipes_no_comunes_en_Angular) como `slice`, `json` y `async`.  
+- [Creación de pipes personalizados](ca://s?q=Pipes_personalizados_en_Angular) para transformar datos según reglas propias.  
+- [Interfaz responsiva](ca://s?q=Interfaz_responsiva_con_TailwindCSS) con diseño moderno gracias a TailwindCSS y DaisyUI.
 
-## Code scaffolding
+---
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## 🌐 Demo en línea
+Puedes probar la aplicación directamente aquí:  
+👉 [PIPES-APP en Netlify](https://pipe-apps-mike.netlify.app)
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[![Netlify Status](https://api.netlify.com/api/v1/badges/07e0af2f-bf35-454c-b6af-dc4f9de09dd8/deploy-status)](https://app.netlify.com/projects/pipe-apps-mike/deploys)
