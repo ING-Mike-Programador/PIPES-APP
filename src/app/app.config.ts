@@ -3,7 +3,7 @@ import { provideRouter } from '@angular/router';
 
 import { routes } from './app.routes';
 
-import { registerLocaleData } from '@angular/common';
+import { registerLocaleData, LocationStrategy, HashLocationStrategy } from '@angular/common';
 import { LocaleService } from './services/locale.service';
 import localeEs from '@angular/common/locales/es';
 import localeFr from '@angular/common/locales/fr';
@@ -24,6 +24,11 @@ export const appConfig: ApplicationConfig = {
       //useValue: 'es'
       deps: [LocaleService],
       useFactory: (LocaleService: LocaleService) => LocaleService.getLocale,
+    },
+    // HAshstrategy
+    {
+      provide: LocationStrategy,
+      useClass: HashLocationStrategy
     }
   ]
 };
