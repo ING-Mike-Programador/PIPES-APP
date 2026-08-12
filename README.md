@@ -25,4 +25,8 @@ Proyecto desarrollado con **Angular** para aprender y practicar el uso de **pipe
 
 ---
 
-## 🌎 Demo de pagina en Netlify:
+## 🌐 Demo en línea
+Puedes probar la aplicación directamente aquí:  
+👉 [PIPES-APP en Netlify](https://pipes-apps-mike.netlify.app)
+
+[![Netlify Status](https://api.netlify.com/api/v1/badges/07e0af2f-bf35-454c-b6af-dc4f9de09dd8/deploy-status)](https://app.netlify.com/projects/pipe-apps-mike/deploys)
